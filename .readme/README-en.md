@@ -288,6 +288,12 @@ Plans, design decisions and progress are tracked as a checklist in ROADMAP.md. U
 
 ******
 
+#### v1.3.2
+
+_2026/11/30_
+
+- `Fix` When the plugin appearance differs from the system (for example a light system with the plugin following a dark AutoJs6), the splash screen of a cold start was drawn in the system's night mode and then jumped to the plugin's. The plugin now tells the system its appearance, so on Android 12 and later, from the second start after installation, the splash screen uses it right away (on Android 11 and earlier the splash screen still follows the system)
+
 #### v1.3.1
 
 _2026/11/19_
@@ -307,19 +313,6 @@ _2026/11/14_
 - `Feature` Script condition: set by an AutoJs6 script, the alarm rings until a script dismisses it; when the device has not been unlocked since a reboot, there is no script, AutoJs6 is unavailable, or the scripts failed to start or have ended, the alarm falls back at once to the chosen challenge (a normal dismiss by default), and the reason is recorded in the plugin log
 - `Feature` New in the AutoJs6 script module: the dismiss option of alarms (the kind of challenge, the difficulty and number of math problems, the number of shakes, the text to type, the challenge used when no script can run, and whether snoozing is allowed), the challenge in alarms.ringing() and in the ring / dismiss events, and by: 'challenge' in the dismiss event (needs AutoJs6 6.8.1; see the [AutoJs6 documentation](https://docs.autojs6.com/#/alarms))
 - `Feature` The plugin tools alarm_add and alarm_update accept the dismiss option and can set the math, shake and type challenges (the script condition excepted)
-
-#### v1.2.0
-
-_2026/11/13_
-
-- `Hint` alarms.holidays, the holidays option of alarms and the beforeRing event in scripts need AutoJs6 6.8.1 (internal build 6641) or later and this plugin 1.2.0 or later; with plugin 1.1.x or earlier, calls fail with a message asking to update the plugin
-- `Hint` Holidays and makeup workdays are only as accurate as the upstream data (the open source project python-holidays); years not yet announced are estimated by rule and marked "estimated", and are corrected by a data update once announced
-- `Feature` Holidays: alarms get the options "Skip holidays", "Only on holidays" and "Only on workdays" (rings on every workday, makeup workdays included, never on weekends or holidays); holiday data for 250 countries and regions (with more than 600 subdivisions) from 2020 to 2035 is built in, with the makeup workdays of mainland China and Taiwan
-- `Feature` The settings screen chooses the default holiday region (first taken from the system region), and each alarm can use its own region; the alarm list shows how many holidays the next ring skips; estimated years are marked "estimated", as days off and makeup workdays may still change
-- `Feature` Holiday data is checked for updates every week (can be turned off on the settings screen; metered networks are not used by default) and can be checked by hand on the settings screen; downloaded data is signature checked and the current data stays in use when the check fails; in a year without data an alarm rings by its repeat rule alone and is never silenced for that reason
-- `Feature` Decided by a script before the ring (beforeRing): a registered script is started before the ring (60 seconds by default, 15 seconds to 5 minutes) and can skip this ring, or let it ring with a different label, sound, spoken text or vibration this time only; when the script does not decide in time, fails or AutoJs6 is unavailable, the alarm rings as usual
-- `Feature` New in the AutoJs6 script module: alarms.holidays (list regions, tell holidays and workdays, list a year's holidays, show and refresh the data), the holidays option of alarms, skip / ring of the beforeRing event, and warnings in alarms.capabilities() about missing data and estimated years (needs AutoJs6 6.8.1; see the [AutoJs6 documentation](https://docs.autojs6.com/#/alarms))
-- `Feature` New plugin tool holiday_check tells through the MCP Server plugin or plugins.tools.call whether a day is a holiday or a workday in a region and the holiday's name; alarm_add and alarm_update accept the holidays option
 
 ##### For more release history, refer to
 

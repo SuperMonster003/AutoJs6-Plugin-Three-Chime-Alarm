@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import io.github.supermonster003.autojs6.plugin.three.chime.alarm.ui.appearance.AppearancePreferences
+import io.github.supermonster003.autojs6.plugin.three.chime.alarm.ui.appearance.ApplicationNightModeSync
 import io.github.supermonster003.autojs6.plugin.three.chime.alarm.ui.appearance.HostAppearance
 import io.github.supermonster003.autojs6.plugin.three.chime.alarm.ui.appearance.HostAppearanceReader
 import io.github.supermonster003.autojs6.plugin.three.chime.alarm.ui.appearance.LauncherIcons
@@ -77,6 +78,7 @@ abstract class StandaloneActivity : ComponentActivity() {
     private var refreshGeneration = 0
 
     override fun attachBaseContext(newBase: Context) {
+        recordNightMode(newBase)
         appearance = AppearancePreferences.resolve(newBase, HostAppearanceReader.cached(newBase))
         super.attachBaseContext(appearance.wrap(newBase))
     }
@@ -98,6 +100,13 @@ abstract class StandaloneActivity : ComponentActivity() {
      * zh-CN: 打开界面时是否检查启动器入口 (T22); 响铃界面跳过, 因为它可能在首次解锁前打开, 且必须尽快显示.
      */
     protected open val normalizesLauncherIcons: Boolean get() = true
+
+    /**
+     * Whether the screen records the night mode with the system (3-Stone AI D224); the ring screen does not: a changed
+     * mode makes the system relaunch the screen, and the other screens record it anyway.
+     * zh-CN: 界面是否把夜间模式记到系统 (3-Stone AI D224); 响铃界面不记: 记录改变时系统会重建界面, 而其他界面都会记录.
+     */
+    protected open val recordsNightMode: Boolean get() = normalizesLauncherIcons
 
     /** True while the screen must not be recreated for an appearance change. zh-CN: 为真时不因外观变化重建界面. */
     protected open fun holdsAppearance(): Boolean = false
@@ -131,12 +140,27 @@ abstract class StandaloneActivity : ComponentActivity() {
 
     /** Called by the settings screen after a confirmed appearance change. zh-CN: 设置页确认外观变化后调用. */
     internal fun applyAppearanceChange() {
-        val next = AppearancePreferences.resolve(this, HostAppearanceReader.cached(this))
-        if (next != appearance) recreate()
+        refresh(AppearancePreferences.resolve(this, HostAppearanceReader.cached(this)))
+    }
+
+    /** A changed night mode reaches the system before the screen is recreated, so both land together. zh-CN: 夜间模式的变化先交给系统再重建界面, 两者同时生效. */
+    override fun recreate() {
+        recordNightMode(this)
+        super.recreate()
     }
 
     private fun refreshIfChanged(next: HostAppearance) {
-        if (next != appearance && !holdsAppearance() && !isFinishing && !isDestroyed) recreate()
+        if (holdsAppearance() || isFinishing || isDestroyed) return
+        refresh(next)
+    }
+
+    /** An unchanged appearance may still change the recorded night mode, see [ApplicationNightModeSync.pending]. zh-CN: 外观未变时记录的夜间模式仍可能要变. */
+    private fun refresh(next: HostAppearance) {
+        if (next != appearance) recreate() else recordNightMode(this)
+    }
+
+    private fun recordNightMode(context: Context) {
+        if (recordsNightMode) ApplicationNightModeSync.sync(context)
     }
 
     private fun applyWindowAppearance() {

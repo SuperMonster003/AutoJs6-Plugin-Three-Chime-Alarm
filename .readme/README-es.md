@@ -288,6 +288,12 @@ Los planes, las decisiones de diseño y el progreso se registran como lista de v
 
 ******
 
+#### v1.3.2
+
+_2026/11/30_
+
+- `Corrección` Cuando la apariencia del complemento no coincidía con la del sistema (por ejemplo, un sistema claro con el complemento siguiendo un AutoJs6 oscuro), la pantalla de inicio de un arranque en frío se mostraba primero con el modo del sistema y luego saltaba a la apariencia del complemento. Ahora el complemento comunica su apariencia al sistema, así que en Android 12 y posteriores, desde el segundo inicio después de instalarlo, la pantalla de inicio la usa desde el principio (en Android 11 y anteriores la pantalla de inicio sigue al sistema)
+
 #### v1.3.1
 
 _2026/11/19_
@@ -307,19 +313,6 @@ _2026/11/14_
 - `Función` Condición de script: fijada por un script de AutoJs6, la alarma suena hasta que un script la descarta; cuando el dispositivo no se ha desbloqueado desde un reinicio, no hay ningún script, AutoJs6 no está disponible, o los scripts no pudieron iniciarse o ya terminaron, la alarma pasa de inmediato al desafío alternativo elegido (un descarte normal de forma predeterminada), y el motivo queda anotado en el registro del complemento
 - `Función` Novedades del módulo de scripts de AutoJs6: la opción dismiss de las alarmas (el tipo de desafío, la dificultad y el número de problemas de cálculo, el número de sacudidas, el texto que hay que escribir, el desafío que se usa cuando ningún script puede ejecutarse y si se permite posponer), el challenge de alarms.ringing() y de los eventos ring / dismiss, y by: 'challenge' en el evento dismiss (requiere AutoJs6 6.8.1; consulte la [documentación de AutoJs6](https://docs.autojs6.com/#/alarms))
 - `Función` Las herramientas del complemento alarm_add y alarm_update aceptan la opción dismiss y pueden fijar los desafíos de cálculo, agitar y escribir texto (salvo la condición de script)
-
-#### v1.2.0
-
-_2026/11/13_
-
-- `Aviso` alarms.holidays, la opción holidays de las alarmas y el evento beforeRing en los scripts requieren AutoJs6 6.8.1 (compilación interna 6641) o posterior y este complemento en la versión 1.2.0 o posterior; con el complemento 1.1.x o anterior las llamadas fallan con un mensaje que pide actualizar el complemento
-- `Aviso` Los festivos y los días laborables de recuperación son tan exactos como los datos de origen (el proyecto de código abierto python-holidays); los años aún no anunciados se estiman según las reglas, se marcan como "estimado" y se corrigen con una actualización de los datos tras el anuncio
-- `Función` Festivos: las alarmas tienen las opciones "Omitir festivos", "Solo en festivos" y "Solo en días laborables" (suena todos los días laborables, incluidos los de recuperación, nunca en fines de semana ni festivos); incluye datos de festivos de 250 países y regiones (con más de 600 subdivisiones) de 2020 a 2035, con los días laborables de recuperación de China continental y Taiwán
-- `Función` En los ajustes se elige la región de festivos predeterminada (deducida al principio de la región del sistema), y cada alarma puede usar su propia región; la lista de alarmas muestra cuántos festivos omite el próximo sonido; los años estimados se marcan como "estimado", ya que aún pueden moverse días libres o de recuperación
-- `Función` Las actualizaciones de los datos de festivos se buscan cada semana (se puede desactivar en los ajustes; de forma predeterminada no se descarga en redes de uso medido) y también se pueden buscar a mano en los ajustes; se verifica la firma de los datos descargados y, si falla, se siguen usando los datos actuales; en un año sin datos la alarma suena solo según su regla de repetición y nunca deja de sonar por ello
-- `Función` Decisión de un script antes de sonar (beforeRing): un script registrado se inicia antes de sonar (60 segundos de forma predeterminada, de 15 segundos a 5 minutos) y puede omitir esta vez o dejarla sonar con otra etiqueta, otro sonido, otro texto leído u otra vibración solo esta vez; si el script no decide a tiempo, falla o AutoJs6 no está disponible, la alarma suena como siempre
-- `Función` Novedades del módulo de scripts de AutoJs6: alarms.holidays (listar regiones, saber si un día es festivo o laborable, listar los festivos de un año, consultar y actualizar los datos), la opción holidays de las alarmas, skip / ring del evento beforeRing y los warnings de alarms.capabilities() sobre datos que faltan y años estimados (requiere AutoJs6 6.8.1; consulte la [documentación de AutoJs6](https://docs.autojs6.com/#/alarms))
-- `Función` Nueva herramienta del complemento holiday_check para saber, mediante el complemento MCP Server o plugins.tools.call, si un día es festivo o laborable en una región y el nombre del festivo; alarm_add y alarm_update aceptan la opción holidays
 
 ##### Para más historial de versiones
 
