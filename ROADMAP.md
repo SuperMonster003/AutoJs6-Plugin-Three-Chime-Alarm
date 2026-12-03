@@ -1,5 +1,7 @@
 # 3-Chime Alarm Roadmap
 
+> 本项目已于 2026-12 停止维护, 附录 E 中暂缓的事项没有实施.
+
 更新日期: 2026-11-07
 
 本文是 `AutoJs6-Plugin-Three-Chime-Alarm` (显示名 `3-Chime Alarm`; 为 AutoJs6 脚本提供自建闹钟, 计时器与秒表, 响铃时联动脚本, 并以 `alarms.system` 子命名空间对接系统时钟应用; 插件本身是一个不装 AutoJs6 也能用的完整时钟应用) 的开发路线图. 立项来源: 2026-11-03 的 API 设计稿 (原 `docs/design/api-draft.md`, 内容已并入本文的第 1 节, 第 2 节, 第 4 节与附录 A / F, 原文件随本次立项删除), 其中 D1 - D19 经五轮选择题确定, 待定项 Q1 - Q6 于同日拍板为 D20 - D25.
