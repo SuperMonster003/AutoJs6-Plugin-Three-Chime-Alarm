@@ -69,4 +69,24 @@ class HostAppearanceMemoryTest {
         assertEquals("a new answer", other, HostAppearanceReader.follows(true, sample, other, unlocked = false))
         assertEquals("unchanged", sample, HostAppearanceReader.follows(true, sample, sample.copy(), unlocked = true))
     }
+
+    @Test
+    fun `the policy of an AutoJs6 that follows the system is remembered`() {
+        val following = sample.copy(followsSystem = true)
+        assertEquals(following, HostAppearanceReader.recall(HostAppearanceReader.remember(following)))
+        assertEquals("a snapshot remembered before the policy", sample, HostAppearanceReader.recall(HostAppearanceReader.remember(sample) - "followsSystem"))
+        assertEquals("a malformed policy", sample, HostAppearanceReader.recall(HostAppearanceReader.remember(following) + ("followsSystem" to "true")))
+    }
+
+    @Test
+    fun `a new process takes the system's night mode for an AutoJs6 that follows the system`() {
+        listOf(false, true).forEach { system ->
+            listOf(false, true).forEach { stored ->
+                val following = HostAppearance("en", stored, -0x2153, -0x10000, followsSystem = true)
+                assertEquals(following.copy(dark = system), following.atProcessStart { system })
+                val fixed = HostAppearance("en", stored, -0x2153, -0x10000)
+                assertEquals(fixed, fixed.atProcessStart { system })
+            }
+        }
+    }
 }

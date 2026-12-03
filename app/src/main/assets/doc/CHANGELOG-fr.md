@@ -4,6 +4,12 @@
 
 ******
 
+# v1.3.3
+
+###### 2026/12/03
+
+* `Correctif` Lorsque le plugin suit AutoJs6 et que le mode nuit d'AutoJs6 est réglé pour suivre le système, le premier démarrage à froid après un passage du système entre clair et sombre affichait encore l'écran de démarrage dans l'ancien mode, puis basculait vers la bonne apparence. L'écran de démarrage change désormais avec le système (Android 12 et versions ultérieures)
+
 # v1.3.2
 
 ###### 2026/12/01

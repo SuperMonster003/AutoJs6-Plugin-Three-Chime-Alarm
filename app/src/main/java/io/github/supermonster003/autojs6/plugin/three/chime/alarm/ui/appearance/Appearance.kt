@@ -15,9 +15,18 @@ import java.util.concurrent.Executors
 /**
  * A read-only host snapshot or the resolved appearance of the plugin's screens (roadmap P3.5, standalone settings
  * specification section 7). Colors keep their seed; the palette derives the control colors from them.
+ * [followsSystem] is set only on a host snapshot of an AutoJs6 that follows the system (Splash Q4): its night mode is then
+ * recorded as automatic, and a new process takes the system's for it ([atProcessStart]).
  * zh-CN: 宿主的只读快照, 或插件界面解析后的外观 (路线图 P3.5, 独立设置规范第 7 节). 颜色保留种子色, 控件色由调色板派生.
+ * [followsSystem] 只出现在跟随系统的 AutoJs6 的宿主快照上 (Splash Q4): 此时夜间模式记为自动, 新进程按系统当前的取 ([atProcessStart]).
  */
-internal data class HostAppearance(val language: String, val dark: Boolean, val primary: Int, val accent: Int)
+internal data class HostAppearance(
+    val language: String,
+    val dark: Boolean,
+    val primary: Int,
+    val accent: Int,
+    val followsSystem: Boolean = false,
+)
 
 internal fun HostAppearance.configure(configuration: Configuration): Configuration = Configuration(configuration).apply {
     val locale = regionalLocale(language, List(configuration.locales.size()) { configuration.locales[it] })
@@ -28,6 +37,21 @@ internal fun HostAppearance.configure(configuration: Configuration): Configurati
 }
 
 internal fun HostAppearance.wrap(context: Context): Context = context.createConfigurationContext(configure(context.resources.configuration))
+
+/**
+ * Whether the system is dark for this process; a process started under a recorded night mode sees that mode here.
+ * zh-CN: 对本进程而言系统是否为深色; 在已记录的夜间模式下启动的进程在这里看到的是该模式.
+ */
+internal fun systemDark(): Boolean =
+    Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+
+/**
+ * A stored host snapshot as a new process starts from it (Splash Q4): of an AutoJs6 that follows the system only the
+ * policy is kept, its night mode is the system's now, which may have changed since the snapshot was stored.
+ * zh-CN: 新进程起步时使用的已保存宿主快照 (Splash Q4): 跟随系统的 AutoJs6 只保留策略, 夜间模式取系统当前的, 保存快照之后系统可能已经变了.
+ */
+internal fun HostAppearance.atProcessStart(systemNight: () -> Boolean = ::systemDark): HostAppearance =
+    if (followsSystem) copy(dark = systemNight()) else this
 
 /**
  * The locale of a language tag with a region (3-Macaw Speech roadmap D160): under a bare `en` some system builds (Sony XQ-AT72, Android 12)
@@ -162,6 +186,7 @@ internal object HostAppearanceReader {
     private const val KEY_DARK = "dark"
     private const val KEY_PRIMARY = "primary"
     private const val KEY_ACCENT = "accent"
+    private const val KEY_FOLLOWS_SYSTEM = "followsSystem"
 
     /**
      * The last accepted host appearance, also in a new process and before the first unlock (roadmap Q21): the ring
@@ -216,20 +241,23 @@ internal object HostAppearanceReader {
 
     /** The stored form of [value]; colors as hexadecimal text. zh-CN: [value] 的存储形式; 颜色写成十六进制文本. */
     internal fun remember(value: HostAppearance): Map<String, Any> = mapOf(
-        KEY_LANGUAGE to value.language, KEY_DARK to value.dark,
+        KEY_LANGUAGE to value.language, KEY_DARK to value.dark, KEY_FOLLOWS_SYSTEM to value.followsSystem,
         KEY_PRIMARY to Integer.toHexString(value.primary), KEY_ACCENT to Integer.toHexString(value.accent),
     )
 
-    /** The remembered appearance, or null when nothing valid is stored. zh-CN: 记住的外观; 没有有效内容时为 null. */
+    /**
+     * The remembered appearance, or null when nothing valid is stored; a snapshot remembered before the policy was kept
+     * does not follow the system. zh-CN: 记住的外观; 没有有效内容时为 null; 保存策略之前记住的快照视为不跟随系统.
+     */
     internal fun recall(values: Map<String, *>): HostAppearance? = runCatching {
         val language = values[KEY_LANGUAGE] as? String ?: return@runCatching null
         require(Locale.Builder().setLanguageTag(language).build().language.isNotEmpty())
         val dark = values[KEY_DARK] as Boolean
         fun color(key: String) = java.lang.Long.parseLong(values[key] as String, 16).toInt() or OPAQUE
-        HostAppearance(language, dark, color(KEY_PRIMARY), color(KEY_ACCENT))
+        HostAppearance(language, dark, color(KEY_PRIMARY), color(KEY_ACCENT), values[KEY_FOLLOWS_SYSTEM] as? Boolean ?: false)
     }.getOrNull()
 
-    private fun load(context: Context): HostAppearance? = runCatching { recall(file(context).all) }.getOrNull()
+    private fun load(context: Context): HostAppearance? = runCatching { recall(file(context).all)?.atProcessStart() }.getOrNull()
 
     private fun unlocked(context: Context): Boolean = context.getSystemService(UserManager::class.java)?.isUserUnlocked != false
 
@@ -238,8 +266,16 @@ internal object HostAppearanceReader {
 
     private const val OPAQUE = -0x1000000
 
+    /**
+     * The source of [read]; device tests replace it to stand for an AutoJs6 that follows the system or does not answer.
+     * zh-CN: [read] 的来源; 设备测试替换它, 以模拟跟随系统或不应答的 AutoJs6.
+     */
+    @Volatile internal var reader: (Context) -> HostAppearance? = ::readHost
+
     /** Must run on [worker]; keeps no Activity reference and closes the unstable client. zh-CN: 必须在 [worker] 上运行. */
-    fun read(context: Context): HostAppearance? = runCatching {
+    fun read(context: Context): HostAppearance? = reader(context)
+
+    private fun readHost(context: Context): HostAppearance? = runCatching {
         context.applicationContext.contentResolver.acquireUnstableContentProviderClient(Uri.parse(C.CONTENT_URI))?.use { provider ->
             provider.call(C.METHOD_GET_SETTINGS, null, null)?.let(::decode)
         }
@@ -260,6 +296,7 @@ internal object HostAppearanceReader {
         HostAppearance(
             language, value.getBoolean(C.KEY_DARK_MODE_ACTIVE),
             value.getInt(C.KEY_THEME_COLOR_PRIMARY) or -0x1000000, value.getInt(C.KEY_THEME_COLOR_ACCENT) or -0x1000000,
+            value.getString(C.KEY_DARK_MODE_POLICY) == C.DARK_MODE_FOLLOW_SYSTEM,
         )
     }.getOrNull()
 }

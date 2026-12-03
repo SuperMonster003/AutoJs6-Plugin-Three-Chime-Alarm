@@ -4,6 +4,12 @@
 
 ******
 
+# v1.3.3
+
+###### 2026/12/03
+
+* `Fix` When the plugin follows AutoJs6 and AutoJs6's night mode is set to follow the system, the first cold start after the system switched between light and dark still drew the splash screen in the previous night mode and then jumped to the right appearance. The splash screen now changes with the system (Android 12 and later)
+
 # v1.3.2
 
 ###### 2026/12/01
