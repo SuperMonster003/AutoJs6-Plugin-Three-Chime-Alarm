@@ -44,7 +44,7 @@
     "لاستخدام الوحدة `alarms` في السكربتات أو أدوات الإضافة, حدّث AutoJs6 إلى {{ required_host_version_name }} (الإصدار الداخلي {{ required_host_version_code }}) أو أحدث وفعّل الإضافة في مركز الإضافات (فئة \"الأدوات\" في معالج التثبيت)."
   ],
   "p_usage_note": "تدعم الإضافة الأجهزة التي تعمل بنظام Android {{ min_android_version }} (API {{ android_min_sdk }}) أو أحدث. توجد حزمة واحدة لجميع الأجهزة. مكتبتها الأصلية الوحيدة مأخوذة من إطار الواجهة Compose وهي محاذاة على صفحات ذاكرة بحجم 16 KB, لذا تعمل الإضافة أيضا على الأجهزة ذات صفحات 16 KB.",
-  "p_script_api_intro": "تستخدم السكربتات هذه الإمكانات عبر الوحدة العامة `alarms` (أو `$alarms`, لـ Rhino فقط); المرجع الكامل في [وثائق AutoJs6](https://docs.autojs6.com/#/alarms)",
+  "p_script_api_intro": "تستخدم السكربتات هذه الإمكانات عبر الوحدة العامة `alarms` (أو `$alarms`, لـ Rhino فقط); المرجع الكامل في [وثائق AutoJs6](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)",
   "api_points": [
     "تنشئ `alarms.add(options)` منبها وتعيد لقطته; وتدير `alarms.list` و `get` و `update` و `remove` و `setEnabled` و `skipNext` و `cancelSkip` جميع منبهات الإضافة, بما فيها التي أنشئت في شاشاتها.",
     "يقبل `repeat` سلسلة RRULE (مثل `FREQ=MONTHLY;BYDAY=-1FR`) أو مصفوفة أرقام أيام أو كائنا منظما; وتسرد `alarms.preview(options)` أوقات الرنين القادمة للتحقق من القاعدة.",
@@ -223,7 +223,7 @@
     "تظهر المنبهات والمؤقتات التي تنشئها السكربتات في واجهة الإضافة أيضا ويمكن تعديلها هناك; ويمكن للسكربتات أيضا قراءة المنبهات التي أنشئت في الواجهة وتعديلها.",
     "يبدأ AutoJs6 السكربت المسجل عبر `bind` عند وقوع الحدث, فلا داعي لإبقائه قيد التشغيل; ويمكن للسكربت الجاري الاستماع في الوقت الفعلي عبر `alarms.on('ring', ...)`.",
     "لا توجد الوحدة `alarms` في سكربتات Node.js و Bun; ويمكن استخدام `engines.execScript` لتشغيل سكربت Rhino يستخدمها.",
-    "الاستخدام الكامل, بما فيه العطلات وقرار السكربت قبل الرنين وتحديات الإيقاف, في [وثائق AutoJs6 > alarms](https://docs.autojs6.com/#/alarms)."
+    "الاستخدام الكامل, بما فيه العطلات وقرار السكربت قبل الرنين وتحديات الإيقاف, في [وثائق AutoJs6 > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)."
   ],
   "instruction_h3_requirements": "المتطلبات",
   "instruction_requirements": [

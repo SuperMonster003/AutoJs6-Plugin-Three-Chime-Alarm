@@ -102,7 +102,7 @@
 
 ******
 
-Скрипты используют эти возможности через глобальный модуль `alarms` (также `$alarms`, только Rhino); полное описание - в [документации AutoJs6](https://docs.autojs6.com/#/alarms):
+Скрипты используют эти возможности через глобальный модуль `alarms` (также `$alarms`, только Rhino); полное описание - в [документации AutoJs6](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms):
 
 ```javascript
 let a = alarms.add({ time: "07:30", repeat: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", label: "Wake up" });

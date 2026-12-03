@@ -102,7 +102,7 @@
 
 ******
 
-指令碼透過全域模組 `alarms` (也可寫作 `$alarms`, 僅 Rhino) 使用這些功能, 完整說明見 [AutoJs6 文件](https://docs.autojs6.com/#/alarms):
+指令碼透過全域模組 `alarms` (也可寫作 `$alarms`, 僅 Rhino) 使用這些功能, 完整說明見 [AutoJs6 文件](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms):
 
 ```javascript
 let a = alarms.add({ time: "07:30", repeat: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", label: "Wake up" });

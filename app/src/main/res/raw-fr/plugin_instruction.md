@@ -35,7 +35,7 @@ console.log(t.id, new Date(t.endsAt).toLocaleTimeString());
 - Les alarmes et les minuteurs créés par des scripts apparaissent aussi dans l'interface du plugin et peuvent y être modifiés; les scripts peuvent aussi lire et modifier les alarmes créées dans l'interface.
 - Un script enregistré avec `bind` est lancé par AutoJs6 quand l'événement survient et n'a pas besoin de rester actif; un script en cours d'exécution peut écouter en temps réel avec `alarms.on('ring', ...)`.
 - Les scripts Node.js et Bun n'ont pas de module `alarms`; ils peuvent utiliser `engines.execScript` pour lancer un script Rhino qui l'utilise.
-- L'utilisation complète, dont les jours fériés, la décision d'un script avant la sonnerie et les défis d'arrêt, est décrite dans [Documentation AutoJs6 > alarms](https://docs.autojs6.com/#/alarms).
+- L'utilisation complète, dont les jours fériés, la décision d'un script avant la sonnerie et les défis d'arrêt, est décrite dans [Documentation AutoJs6 > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms).
 
 ### Prérequis
 

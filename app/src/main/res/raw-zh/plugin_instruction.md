@@ -35,7 +35,7 @@ console.log(t.id, new Date(t.endsAt).toLocaleTimeString());
 - 脚本建的闹钟与计时器同样显示在插件界面中, 可以在界面中修改; 脚本也可以读写在界面中建的闹钟.
 - 用 `bind` 登记的脚本在事件发生时由 AutoJs6 启动, 不必常驻; 正在运行的脚本可以用 `alarms.on('ring', ...)` 实时监听.
 - Node.js 与 Bun 脚本中没有 `alarms` 模块, 可以用 `engines.execScript` 运行一个使用它的 Rhino 脚本.
-- 节假日, 响铃前由脚本决定与关闭挑战等完整用法见 [AutoJs6 文档 > alarms](https://docs.autojs6.com/#/alarms).
+- 节假日, 响铃前由脚本决定与关闭挑战等完整用法见 [AutoJs6 文档 > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms).
 
 ### 运行要求
 

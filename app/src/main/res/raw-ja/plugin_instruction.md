@@ -35,7 +35,7 @@ console.log(t.id, new Date(t.endsAt).toLocaleTimeString());
 - スクリプトで作成したアラームとタイマーもプラグインの画面に表示され, 画面で変更できます. スクリプトから, 画面で作成したアラームを読み書きすることもできます.
 - `bind` で登録したスクリプトはイベントの発生時に AutoJs6 が起動するため, 常駐させる必要はありません. 実行中のスクリプトは `alarms.on('ring', ...)` でリアルタイムに監視できます.
 - Node.js と Bun のスクリプトには `alarms` モジュールがありません. `engines.execScript` で, これを使う Rhino スクリプトを実行できます.
-- 祝日, 鳴動前のスクリプトによる判断, 停止チャレンジなどの詳しい使い方は [AutoJs6 ドキュメント > alarms](https://docs.autojs6.com/#/alarms) を参照してください.
+- 祝日, 鳴動前のスクリプトによる判断, 停止チャレンジなどの詳しい使い方は [AutoJs6 ドキュメント > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms) を参照してください.
 
 ### 動作要件
 

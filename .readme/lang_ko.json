@@ -44,7 +44,7 @@
     "스크립트에서 `alarms` 모듈이나 플러그인 도구를 쓰려면 AutoJs6를 {{ required_host_version_name }} (내부 빌드 {{ required_host_version_code }}) 이상으로 업데이트하고 플러그인 센터에서 플러그인을 활성화하세요 (설치 마법사의 \"도구\" 분류)."
   ],
   "p_usage_note": "플러그인은 Android {{ min_android_version }} (API {{ android_min_sdk }}) 이상 기기를 지원합니다. 모든 기기에 쓰는 패키지 하나만 제공됩니다. 포함된 유일한 네이티브 라이브러리는 UI 프레임워크 Compose의 것으로 16 KB 메모리 페이지에 맞춰 정렬되어 있어 16 KB 페이지 기기에서도 동작합니다.",
-  "p_script_api_intro": "스크립트는 전역 모듈 `alarms` (`$alarms`로도 쓸 수 있음, Rhino 전용)로 이 기능을 사용합니다. 자세한 내용은 [AutoJs6 문서](https://docs.autojs6.com/#/alarms)를 참고하세요",
+  "p_script_api_intro": "스크립트는 전역 모듈 `alarms` (`$alarms`로도 쓸 수 있음, Rhino 전용)로 이 기능을 사용합니다. 자세한 내용은 [AutoJs6 문서](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)를 참고하세요",
   "api_points": [
     "`alarms.add(options)`는 알람을 만들고 그 스냅숏을 반환합니다. `alarms.list`, `get`, `update`, `remove`, `setEnabled`, `skipNext`, `cancelSkip`으로 플러그인 화면에서 만든 것을 포함한 모든 알람을 관리합니다.",
     "`repeat`에는 RRULE 문자열 (예: `FREQ=MONTHLY;BYDAY=-1FR`), 요일 번호 배열 또는 구조화된 객체를 쓸 수 있습니다. `alarms.preview(options)`는 다음 울림 시각을 나열해 규칙을 확인하기 쉽게 합니다.",
@@ -223,7 +223,7 @@
     "스크립트로 만든 알람과 타이머도 플러그인 화면에 표시되며 화면에서 수정할 수 있습니다. 스크립트도 화면에서 만든 알람을 읽고 쓸 수 있습니다.",
     "`bind`로 등록한 스크립트는 이벤트가 생기면 AutoJs6가 시작하므로 계속 실행해 둘 필요가 없습니다. 실행 중인 스크립트는 `alarms.on('ring', ...)`으로 실시간으로 수신할 수 있습니다.",
     "Node.js와 Bun 스크립트에는 `alarms` 모듈이 없습니다. `engines.execScript`로 이 모듈을 사용하는 Rhino 스크립트를 실행할 수 있습니다.",
-    "공휴일, 울리기 전 스크립트의 판단, 해제 챌린지 등 전체 사용법은 [AutoJs6 문서 > alarms](https://docs.autojs6.com/#/alarms)를 참고하세요."
+    "공휴일, 울리기 전 스크립트의 판단, 해제 챌린지 등 전체 사용법은 [AutoJs6 문서 > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)를 참고하세요."
   ],
   "instruction_h3_requirements": "요구 사항",
   "instruction_requirements": [

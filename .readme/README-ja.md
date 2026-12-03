@@ -102,7 +102,7 @@ Sony XQ-DQ72 で撮影したスクリーンショットです. 上段がライ�
 
 ******
 
-スクリプトはグローバルモジュール `alarms` (`$alarms` とも書けます, Rhino のみ) でこれらの機能を使います. 詳しくは [AutoJs6 ドキュメント](https://docs.autojs6.com/#/alarms) を参照してください:
+スクリプトはグローバルモジュール `alarms` (`$alarms` とも書けます, Rhino のみ) でこれらの機能を使います. 詳しくは [AutoJs6 ドキュメント](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms) を参照してください:
 
 ```javascript
 let a = alarms.add({ time: "07:30", repeat: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", label: "Wake up" });

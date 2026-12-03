@@ -44,7 +44,7 @@
     "若要在指令碼中使用 `alarms` 模組或使用外掛工具, 請將 AutoJs6 升級到 {{ required_host_version_name }} (內部版本號 {{ required_host_version_code }}) 或更新版本, 並在外掛中心啟用本外掛 (安裝精靈的 \"工具\" 分類)."
   ],
   "p_usage_note": "外掛支援 Android {{ min_android_version }} (API {{ android_min_sdk }}) 以上的裝置. 只有一個適用於所有裝置的安裝包; 其中唯一的原生程式庫來自介面框架 Compose, 已按 16 KB 記憶體分頁對齊, 在 16 KB 記憶體分頁的裝置上也能執行.",
-  "p_script_api_intro": "指令碼透過全域模組 `alarms` (也可寫作 `$alarms`, 僅 Rhino) 使用這些功能, 完整說明見 [AutoJs6 文件](https://docs.autojs6.com/#/alarms)",
+  "p_script_api_intro": "指令碼透過全域模組 `alarms` (也可寫作 `$alarms`, 僅 Rhino) 使用這些功能, 完整說明見 [AutoJs6 文件](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)",
   "api_points": [
     "`alarms.add(options)` 新增鬧鐘並傳回鬧鐘快照; `alarms.list`, `get`, `update`, `remove`, `setEnabled`, `skipNext` 與 `cancelSkip` 管理外掛中的所有鬧鐘, 包括在外掛介面建立的鬧鐘.",
     "`repeat` 接受 RRULE 字串 (例如 `FREQ=MONTHLY;BYDAY=-1FR`), 星期編號陣列或結構化物件; `alarms.preview(options)` 列出接下來的響鈴時間, 方便核對規則.",
@@ -223,7 +223,7 @@
     "指令碼建立的鬧鐘與計時器同樣顯示在外掛介面中, 可以在介面中修改; 指令碼也可以讀寫在介面中建立的鬧鐘.",
     "用 `bind` 登記的指令碼在事件發生時由 AutoJs6 啟動, 不必常駐; 正在執行的指令碼可以用 `alarms.on('ring', ...)` 即時監聽.",
     "Node.js 與 Bun 指令碼中沒有 `alarms` 模組, 可以用 `engines.execScript` 執行一個使用它的 Rhino 指令碼.",
-    "節假日, 響鈴前由指令碼決定與關閉挑戰等完整用法見 [AutoJs6 文件 > alarms](https://docs.autojs6.com/#/alarms)."
+    "節假日, 響鈴前由指令碼決定與關閉挑戰等完整用法見 [AutoJs6 文件 > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)."
   ],
   "instruction_h3_requirements": "執行需求",
   "instruction_requirements": [

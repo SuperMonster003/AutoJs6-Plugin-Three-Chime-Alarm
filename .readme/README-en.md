@@ -102,7 +102,7 @@ Screenshots taken on a Sony XQ-DQ72; the light theme in the top row, the dark th
 
 ******
 
-Scripts use these features through the global module `alarms` (also `$alarms`, Rhino only); the full reference is in the [AutoJs6 documentation](https://docs.autojs6.com/#/alarms):
+Scripts use these features through the global module `alarms` (also `$alarms`, Rhino only); the full reference is in the [AutoJs6 documentation](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms):
 
 ```javascript
 let a = alarms.add({ time: "07:30", repeat: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", label: "Wake up" });

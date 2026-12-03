@@ -44,7 +44,7 @@
     "To use the `alarms` module in scripts or the plugin tools, upgrade AutoJs6 to {{ required_host_version_name }} (internal build {{ required_host_version_code }}) or later and enable the plugin in the Plugin Center (category \"Tools\" of the install wizard)."
   ],
   "p_usage_note": "The plugin supports devices running Android {{ min_android_version }} (API {{ android_min_sdk }}) or later. There is a single package for every device; its only native library comes from the Compose UI toolkit and is aligned to 16 KB memory pages, so it also runs on devices with 16 KB pages.",
-  "p_script_api_intro": "Scripts use these features through the global module `alarms` (also `$alarms`, Rhino only); the full reference is in the [AutoJs6 documentation](https://docs.autojs6.com/#/alarms)",
+  "p_script_api_intro": "Scripts use these features through the global module `alarms` (also `$alarms`, Rhino only); the full reference is in the [AutoJs6 documentation](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)",
   "api_points": [
     "`alarms.add(options)` creates an alarm and returns its snapshot; `alarms.list`, `get`, `update`, `remove`, `setEnabled`, `skipNext` and `cancelSkip` manage every alarm of the plugin, including the ones created on the plugin screens.",
     "`repeat` takes an RRULE string (for example `FREQ=MONTHLY;BYDAY=-1FR`), an array of weekday numbers or a structured object; `alarms.preview(options)` lists the next ring times so that a rule can be checked.",
@@ -223,7 +223,7 @@
     "Alarms and timers created by scripts also appear in the plugin and can be changed there; scripts can also read and change alarms created in the plugin.",
     "A script registered with `bind` is started by AutoJs6 when the event occurs and does not need to keep running; a running script can listen in real time with `alarms.on('ring', ...)`.",
     "Node.js and Bun scripts have no `alarms` module; they can use `engines.execScript` to run a Rhino script that uses it.",
-    "See [AutoJs6 docs > alarms](https://docs.autojs6.com/#/alarms) for the full usage, including holidays, letting a script decide before an alarm rings and dismiss challenges."
+    "See [AutoJs6 docs > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms) for the full usage, including holidays, letting a script decide before an alarm rings and dismiss challenges."
   ],
   "instruction_h3_requirements": "Requirements",
   "instruction_requirements": [

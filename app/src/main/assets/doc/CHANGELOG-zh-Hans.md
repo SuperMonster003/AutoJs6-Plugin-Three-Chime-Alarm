@@ -34,7 +34,7 @@
 * `新增` 挑战生效时, 通知的 "关闭" 按钮与其他应用的关闭请求不再直接关闭闹钟, 而是打开响铃界面的挑战; 不允许贪睡时通知不显示 "贪睡" 按钮; 设备没有加速度计时摇动改为算术题
 * `新增` 安全阀: 设了挑战而未单独设定自动停止时, 自动停止取设置页的默认值与 30 分钟中较长的一个, 响铃界面显示剩余时间; 响铃界面在前台时 (包括在锁屏上) 4 秒内按 5 次音量键即可紧急关闭, 挑战期间音量键只用于计数, 不调节音量; 设置页新增 "关闭挑战" 组, 可以关闭紧急关闭 (默认打开)
 * `新增` 脚本条件: 由 AutoJs6 脚本设置, 闹钟一直响到脚本关闭它; 设备开机后尚未解锁, 没有脚本, AutoJs6 不可用, 脚本没能启动或已经结束时, 立即退回到设定的挑战 (默认普通关闭), 原因记在插件日志中
-* `新增` AutoJs6 脚本模块新增闹钟的 dismiss 选项 (挑战种类, 算术题难度与题数, 摇动次数, 要输入的文字, 脚本无法执行时改用的挑战, 是否允许贪睡), alarms.ringing() 与 ring / dismiss 事件的 challenge, 以及 dismiss 事件的 by: 'challenge' (需要 AutoJs6 6.8.1; 参阅 [AutoJs6 文档](https://docs.autojs6.com/#/alarms))
+* `新增` AutoJs6 脚本模块新增闹钟的 dismiss 选项 (挑战种类, 算术题难度与题数, 摇动次数, 要输入的文字, 脚本无法执行时改用的挑战, 是否允许贪睡), alarms.ringing() 与 ring / dismiss 事件的 challenge, 以及 dismiss 事件的 by: 'challenge' (需要 AutoJs6 6.8.1; 参阅 [AutoJs6 文档](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms))
 * `新增` 插件工具 alarm_add 与 alarm_update 支持 dismiss 选项, 可以设置算术题, 摇动与输入文字三种挑战 (不含脚本条件)
 
 # v1.2.0
@@ -47,7 +47,7 @@
 * `新增` 设置页可以选择默认节假日地区 (首次按系统地区推断), 每个闹钟也可以单独指定地区; 闹钟列表显示下一次响铃跳过了几个节假日; 推算的年份标为 "推算", 提示可能有调休或补班
 * `新增` 节假日数据每周自动检查更新 (可在设置页关闭, 默认不用计量网络下载), 也可以在设置页手动检查; 下载的数据经签名校验, 不通过时继续用原有数据; 某年没有数据时闹钟只按重复规则响, 不会因此不响
 * `新增` 响铃前由脚本决定 (beforeRing): 登记的脚本在响铃前 (默认 60 秒, 可设 15 秒至 5 分钟) 被唤起, 可以跳过这一次, 或照常响铃并临时改用别的标签, 铃声, 朗读文字或振动; 脚本没有及时决定, 出错或 AutoJs6 不可用时照常响铃
-* `新增` AutoJs6 脚本模块新增 alarms.holidays (查询地区, 判断节假日与工作日, 列出全年节假日, 查看与刷新数据), 闹钟的 holidays 选项与 beforeRing 事件的 skip / ring, alarms.capabilities() 新增 warnings 提示缺少数据或推算年份 (需要 AutoJs6 6.8.1; 参阅 [AutoJs6 文档](https://docs.autojs6.com/#/alarms))
+* `新增` AutoJs6 脚本模块新增 alarms.holidays (查询地区, 判断节假日与工作日, 列出全年节假日, 查看与刷新数据), 闹钟的 holidays 选项与 beforeRing 事件的 skip / ring, alarms.capabilities() 新增 warnings 提示缺少数据或推算年份 (需要 AutoJs6 6.8.1; 参阅 [AutoJs6 文档](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms))
 * `新增` 插件工具新增 holiday_check, 可经 MCP Server 插件或 plugins.tools.call 查询某天在某地区是否节假日或工作日及节假日名称; alarm_add 与 alarm_update 支持 holidays 选项
 
 # v1.1.0
@@ -59,7 +59,7 @@
 * `新增` 运行中的计时器在通知栏显示倒计时, 可以直接在通知上暂停, 加 1 分钟或取消; 设备重启后计时器继续计时, 关机期间到点的计时器在开机后补响 (过点超过 5 分钟的只留下一条错过的通知)
 * `新增` 秒表: 开始, 暂停, 继续与重置, 最多记录 100 圈, 标出最快与最慢的一圈; 运行时在通知栏显示, 可以在设置页的 "计时器与秒表" 分组中关闭
 * `新增` 底部导航在闹钟, 计时器与秒表三个页面之间切换
-* `新增` AutoJs6 脚本模块新增 alarms.timers 与 alarms.stopwatch (需要 AutoJs6 6.8.1): 开始, 查询, 暂停, 继续, 加减时间, 重置与取消计时器, 为计时器登记在响铃等事件发生时启动的脚本, 控制秒表并记录计圈 (参阅 [AutoJs6 文档](https://docs.autojs6.com/#/alarms))
+* `新增` AutoJs6 脚本模块新增 alarms.timers 与 alarms.stopwatch (需要 AutoJs6 6.8.1): 开始, 查询, 暂停, 继续, 加减时间, 重置与取消计时器, 为计时器登记在响铃等事件发生时启动的脚本, 控制秒表并记录计圈 (参阅 [AutoJs6 文档](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms))
 * `新增` 插件工具新增 timer_start, timer_list 与 timer_control, 可经 MCP Server 插件或 plugins.tools.call 开始, 查看, 暂停, 继续, 加时, 重置与取消计时器
 * `新增` 系统时钟对接新增计时器请求: 其他应用可以让插件开始计时器, 打开计时器页或关闭正在响的计时器
 
@@ -81,7 +81,7 @@
 * `新增` 插件界面: 闹钟列表, 编辑页, 响铃界面, 权限页与设置页; 语言, 夜间模式与主题色默认跟随 AutoJs6, 可以切换启动器图标
 * `新增` 设置页: 铃声, 振动, 贪睡与自动停止的默认值, 时间格式, 自动检查更新, 以及可选的 "保持后台运行" (常驻一条静默通知, 减少插件被系统清理)
 * `新增` 权限页逐项检查通知, 精确闹钟, 全屏提醒, 电池优化, 后台限制与厂商自启动, 在 ColorOS 上另有自动启动列表与横幅通知的引导
-* `新增` AutoJs6 脚本模块 alarms / $alarms (需要 AutoJs6 6.8.1, 仅 Rhino): 闹钟的新建, 查询, 修改与删除, 事件监听, 登记由 AutoJs6 在事件发生时启动的脚本, 铃声列表 (参阅 [AutoJs6 文档](https://docs.autojs6.com/#/alarms))
+* `新增` AutoJs6 脚本模块 alarms / $alarms (需要 AutoJs6 6.8.1, 仅 Rhino): 闹钟的新建, 查询, 修改与删除, 事件监听, 登记由 AutoJs6 在事件发生时启动的脚本, 铃声列表 (参阅 [AutoJs6 文档](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms))
 * `新增` 插件工具 alarm_add, alarm_list, alarm_update, alarm_remove, alarm_set_enabled, alarm_skip_next, alarm_upcoming, alarm_dismiss 与 alarm_snooze, 可经 MCP Server 插件或 plugins.tools.call 调用
 * `新增` 系统时钟对接: 处理其他应用发出的设置, 显示, 关闭与贪睡闹钟请求
 * `新增` 只有一个适用于全部设备的 APK, 支持 16 KB 内存页的设备

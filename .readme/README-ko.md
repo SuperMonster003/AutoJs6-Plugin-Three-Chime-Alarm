@@ -102,7 +102,7 @@ Sony XQ-DQ72에서 찍은 스크린샷입니다. 윗줄은 라이트 테마, 아
 
 ******
 
-스크립트는 전역 모듈 `alarms` (`$alarms`로도 쓸 수 있음, Rhino 전용)로 이 기능을 사용합니다. 자세한 내용은 [AutoJs6 문서](https://docs.autojs6.com/#/alarms)를 참고하세요:
+스크립트는 전역 모듈 `alarms` (`$alarms`로도 쓸 수 있음, Rhino 전용)로 이 기능을 사용합니다. 자세한 내용은 [AutoJs6 문서](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)를 참고하세요:
 
 ```javascript
 let a = alarms.add({ time: "07:30", repeat: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", label: "Wake up" });

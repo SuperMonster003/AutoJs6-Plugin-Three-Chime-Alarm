@@ -35,7 +35,7 @@ console.log(t.id, new Date(t.endsAt).toLocaleTimeString());
 - Alarms and timers created by scripts also appear in the plugin and can be changed there; scripts can also read and change alarms created in the plugin.
 - A script registered with `bind` is started by AutoJs6 when the event occurs and does not need to keep running; a running script can listen in real time with `alarms.on('ring', ...)`.
 - Node.js and Bun scripts have no `alarms` module; they can use `engines.execScript` to run a Rhino script that uses it.
-- See [AutoJs6 docs > alarms](https://docs.autojs6.com/#/alarms) for the full usage, including holidays, letting a script decide before an alarm rings and dismiss challenges.
+- See [AutoJs6 docs > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms) for the full usage, including holidays, letting a script decide before an alarm rings and dismiss challenges.
 
 ### Requirements
 

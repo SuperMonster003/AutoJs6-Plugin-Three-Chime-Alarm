@@ -102,7 +102,7 @@
 
 ******
 
-تستخدم السكربتات هذه الإمكانات عبر الوحدة العامة `alarms` (أو `$alarms`, لـ Rhino فقط); المرجع الكامل في [وثائق AutoJs6](https://docs.autojs6.com/#/alarms):
+تستخدم السكربتات هذه الإمكانات عبر الوحدة العامة `alarms` (أو `$alarms`, لـ Rhino فقط); المرجع الكامل في [وثائق AutoJs6](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms):
 
 ```javascript
 let a = alarms.add({ time: "07:30", repeat: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", label: "Wake up" });

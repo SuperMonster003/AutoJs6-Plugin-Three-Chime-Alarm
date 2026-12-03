@@ -44,7 +44,7 @@
     "要在脚本中使用 `alarms` 模块或使用插件工具, 请将 AutoJs6 升级到 {{ required_host_version_name }} (内部版本号 {{ required_host_version_code }}) 或更高版本, 并在插件中心启用本插件 (安装向导的 \"工具\" 分类)."
   ],
   "p_usage_note": "插件支持 Android {{ min_android_version }} (API {{ android_min_sdk }}) 及以上的设备. 只有一个适用于全部设备的安装包; 其中唯一的原生库来自界面框架 Compose, 已按 16 KB 内存页对齐, 在 16 KB 内存页的设备上也能运行.",
-  "p_script_api_intro": "脚本通过全局模块 `alarms` (也可写作 `$alarms`, 仅 Rhino) 使用这些能力, 完整说明见 [AutoJs6 文档](https://docs.autojs6.com/#/alarms)",
+  "p_script_api_intro": "脚本通过全局模块 `alarms` (也可写作 `$alarms`, 仅 Rhino) 使用这些能力, 完整说明见 [AutoJs6 文档](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)",
   "api_points": [
     "`alarms.add(options)` 新建闹钟并返回闹钟快照; `alarms.list`, `get`, `update`, `remove`, `setEnabled`, `skipNext` 与 `cancelSkip` 管理插件中的全部闹钟, 包括在插件界面建的闹钟.",
     "`repeat` 接受 RRULE 字符串 (例如 `FREQ=MONTHLY;BYDAY=-1FR`), 星期编号数组或结构化对象; `alarms.preview(options)` 列出接下来的响铃时间, 便于核对规则.",
@@ -223,7 +223,7 @@
     "脚本建的闹钟与计时器同样显示在插件界面中, 可以在界面中修改; 脚本也可以读写在界面中建的闹钟.",
     "用 `bind` 登记的脚本在事件发生时由 AutoJs6 启动, 不必常驻; 正在运行的脚本可以用 `alarms.on('ring', ...)` 实时监听.",
     "Node.js 与 Bun 脚本中没有 `alarms` 模块, 可以用 `engines.execScript` 运行一个使用它的 Rhino 脚本.",
-    "节假日, 响铃前由脚本决定与关闭挑战等完整用法见 [AutoJs6 文档 > alarms](https://docs.autojs6.com/#/alarms)."
+    "节假日, 响铃前由脚本决定与关闭挑战等完整用法见 [AutoJs6 文档 > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)."
   ],
   "instruction_h3_requirements": "运行要求",
   "instruction_requirements": [

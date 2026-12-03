@@ -102,7 +102,7 @@ Capturas tomadas en un Sony XQ-DQ72; el tema claro arriba y el tema oscuro abajo
 
 ******
 
-Los scripts usan estas funciones mediante el módulo global `alarms` (también `$alarms`, solo Rhino); la referencia completa está en la [documentación de AutoJs6](https://docs.autojs6.com/#/alarms):
+Los scripts usan estas funciones mediante el módulo global `alarms` (también `$alarms`, solo Rhino); la referencia completa está en la [documentación de AutoJs6](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms):
 
 ```javascript
 let a = alarms.add({ time: "07:30", repeat: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", label: "Wake up" });

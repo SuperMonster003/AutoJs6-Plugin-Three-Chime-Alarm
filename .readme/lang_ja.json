@@ -44,7 +44,7 @@
     "スクリプトで `alarms` モジュールやプラグインツールを使うには, AutoJs6 を {{ required_host_version_name }} (内部バージョン {{ required_host_version_code }}) 以降に更新し, プラグインセンターでプラグインを有効にします (インストールウィザードの \"ツール\" カテゴリ)."
   ],
   "p_usage_note": "プラグインは Android {{ min_android_version }} (API {{ android_min_sdk }}) 以降の端末に対応しています. パッケージはすべての端末に共通の 1 つだけです. 含まれる唯一のネイティブライブラリは UI フレームワーク Compose のもので, 16 KB メモリページに合わせて配置されているため, 16 KB ページの端末でも動作します.",
-  "p_script_api_intro": "スクリプトはグローバルモジュール `alarms` (`$alarms` とも書けます, Rhino のみ) でこれらの機能を使います. 詳しくは [AutoJs6 ドキュメント](https://docs.autojs6.com/#/alarms) を参照してください",
+  "p_script_api_intro": "スクリプトはグローバルモジュール `alarms` (`$alarms` とも書けます, Rhino のみ) でこれらの機能を使います. 詳しくは [AutoJs6 ドキュメント](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms) を参照してください",
   "api_points": [
     "`alarms.add(options)` はアラームを作成してそのスナップショットを返します. `alarms.list`, `get`, `update`, `remove`, `setEnabled`, `skipNext`, `cancelSkip` で, プラグイン画面で作ったものを含むすべてのアラームを管理できます.",
     "`repeat` には RRULE 文字列 (例えば `FREQ=MONTHLY;BYDAY=-1FR`), 曜日番号の配列, 構造化オブジェクトを指定できます. `alarms.preview(options)` は次の鳴動時刻を一覧にするので, ルールの確認に使えます.",
@@ -223,7 +223,7 @@
     "スクリプトで作成したアラームとタイマーもプラグインの画面に表示され, 画面で変更できます. スクリプトから, 画面で作成したアラームを読み書きすることもできます.",
     "`bind` で登録したスクリプトはイベントの発生時に AutoJs6 が起動するため, 常駐させる必要はありません. 実行中のスクリプトは `alarms.on('ring', ...)` でリアルタイムに監視できます.",
     "Node.js と Bun のスクリプトには `alarms` モジュールがありません. `engines.execScript` で, これを使う Rhino スクリプトを実行できます.",
-    "祝日, 鳴動前のスクリプトによる判断, 停止チャレンジなどの詳しい使い方は [AutoJs6 ドキュメント > alarms](https://docs.autojs6.com/#/alarms) を参照してください."
+    "祝日, 鳴動前のスクリプトによる判断, 停止チャレンジなどの詳しい使い方は [AutoJs6 ドキュメント > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms) を参照してください."
   ],
   "instruction_h3_requirements": "動作要件",
   "instruction_requirements": [

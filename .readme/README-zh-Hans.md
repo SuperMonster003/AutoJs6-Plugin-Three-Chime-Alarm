@@ -102,7 +102,7 @@
 
 ******
 
-脚本通过全局模块 `alarms` (也可写作 `$alarms`, 仅 Rhino) 使用这些能力, 完整说明见 [AutoJs6 文档](https://docs.autojs6.com/#/alarms):
+脚本通过全局模块 `alarms` (也可写作 `$alarms`, 仅 Rhino) 使用这些能力, 完整说明见 [AutoJs6 文档](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms):
 
 ```javascript
 let a = alarms.add({ time: "07:30", repeat: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", label: "Wake up" });

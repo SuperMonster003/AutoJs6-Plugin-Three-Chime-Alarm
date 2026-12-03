@@ -40,7 +40,7 @@
         "챌린지가 적용된 동안 알림의 \"해제\" 버튼과 다른 앱의 해제 요청은 알람을 바로 끄지 않고 알람 화면의 챌린지를 엽니다. 다시 알림을 허용하지 않으면 알림에 \"다시 알림\" 버튼이 표시되지 않습니다. 가속도 센서가 없는 기기에서는 흔들기 챌린지가 수학 문제로 바뀝니다",
         "안전장치: 챌린지가 있는 알람에서 자동 중지를 따로 정하지 않으면 자동 중지 시간은 설정 화면의 기본값과 30분 중 긴 쪽이 되며, 남은 시간은 알람 화면에 표시됩니다. 알람 화면이 앞에 있는 동안 (잠금 화면 위에서도) 4초 안에 볼륨 버튼을 5번 누르면 긴급 해제되며, 챌린지 중 볼륨 버튼은 누른 횟수만 세고 볼륨을 바꾸지 않습니다. 설정 화면에 \"해제 챌린지\" 그룹이 추가되어 긴급 해제를 끌 수 있습니다 (기본값은 켜짐)",
         "스크립트 조건: AutoJs6 스크립트가 설정하며, 알람은 스크립트가 끌 때까지 울립니다. 재부팅 후 아직 잠금을 해제하지 않았거나, 스크립트가 없거나, AutoJs6를 쓸 수 없거나, 스크립트가 시작되지 못했거나 이미 끝났으면 즉시 지정한 대체 챌린지 (기본값은 일반 해제)로 바뀌며, 사유는 플러그인 로그에 기록됩니다",
-        "AutoJs6 스크립트 모듈에 알람의 dismiss 옵션 (챌린지 종류, 수학 문제의 난이도와 문제 수, 흔들기 횟수, 입력할 문장, 스크립트를 실행할 수 없을 때 쓸 챌린지, 다시 알림 허용 여부), alarms.ringing()과 ring / dismiss 이벤트의 challenge, dismiss 이벤트의 by: 'challenge' 추가 (AutoJs6 {{ required_host_version_name }} 필요; [AutoJs6 문서](https://docs.autojs6.com/#/alarms) 참고)",
+        "AutoJs6 스크립트 모듈에 알람의 dismiss 옵션 (챌린지 종류, 수학 문제의 난이도와 문제 수, 흔들기 횟수, 입력할 문장, 스크립트를 실행할 수 없을 때 쓸 챌린지, 다시 알림 허용 여부), alarms.ringing()과 ring / dismiss 이벤트의 challenge, dismiss 이벤트의 by: 'challenge' 추가 (AutoJs6 {{ required_host_version_name }} 필요; [AutoJs6 문서](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms) 참고)",
         "플러그인 도구 alarm_add와 alarm_update가 dismiss 옵션을 지원하며 수학 문제, 흔들기, 텍스트 입력의 세 가지 챌린지를 설정할 수 있습니다 (스크립트 조건 제외)"
       ]
     },
@@ -55,7 +55,7 @@
         "설정 화면에서 기본 공휴일 지역을 고를 수 있고 (처음에는 시스템 지역으로 추정), 알람마다 지역을 따로 정할 수도 있습니다. 알람 목록에는 다음 알람까지 건너뛰는 공휴일 수가 표시됩니다. 추정 연도는 \"추정\"으로 표시해 휴일 이동이나 대체 근무일이 있을 수 있음을 알려 줍니다",
         "공휴일 데이터 업데이트를 매주 자동으로 확인하며 (설정 화면에서 끌 수 있고, 기본적으로 데이터 요금제 네트워크에서는 내려받지 않음), 설정 화면에서 직접 확인할 수도 있습니다. 내려받은 데이터는 서명을 검증하며, 검증에 실패하면 기존 데이터를 계속 씁니다. 데이터가 없는 연도에는 알람이 반복 규칙대로만 울리며, 그 때문에 울리지 않는 일은 없습니다",
         "울리기 전 스크립트의 결정 (beforeRing): 등록한 스크립트가 울리기 전 (기본 60초, 15초부터 5분까지)에 시작되어 이번 알람을 건너뛰거나, 이번에만 다른 라벨, 알람음, 읽어 줄 텍스트, 진동으로 울리게 할 수 있습니다. 스크립트가 제때 정하지 못하거나 오류가 나거나 AutoJs6를 쓸 수 없으면 평소대로 울립니다",
-        "AutoJs6 스크립트 모듈에 alarms.holidays (지역 목록, 공휴일과 근무일 판정, 연간 공휴일 목록, 데이터 확인과 갱신), 알람의 holidays 옵션, beforeRing 이벤트의 skip / ring 추가, alarms.capabilities()의 warnings로 데이터 부족이나 추정 연도 안내 (AutoJs6 {{ required_host_version_name }} 필요; [AutoJs6 문서](https://docs.autojs6.com/#/alarms) 참고)",
+        "AutoJs6 스크립트 모듈에 alarms.holidays (지역 목록, 공휴일과 근무일 판정, 연간 공휴일 목록, 데이터 확인과 갱신), 알람의 holidays 옵션, beforeRing 이벤트의 skip / ring 추가, alarms.capabilities()의 warnings로 데이터 부족이나 추정 연도 안내 (AutoJs6 {{ required_host_version_name }} 필요; [AutoJs6 문서](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms) 참고)",
         "플러그인 도구 holiday_check 추가. MCP Server 플러그인이나 plugins.tools.call로 특정 날짜가 어느 지역에서 공휴일인지, 근무일인지와 공휴일 이름을 확인할 수 있습니다. alarm_add와 alarm_update가 holidays 옵션을 지원합니다"
       ]
     },
@@ -69,7 +69,7 @@
         "실행 중인 타이머는 알림 영역에 남은 시간을 표시하며, 알림에서 바로 일시 정지, 1분 추가, 취소할 수 있습니다. 재부팅 후에도 타이머는 계속 흐르고, 전원이 꺼진 동안 만료된 타이머는 부팅 후 울립니다 (5분 넘게 지났으면 놓친 알림만 남깁니다)",
         "스톱워치: 시작, 일시 정지, 재개, 초기화, 최대 100개 랩 기록, 가장 빠른 랩과 가장 느린 랩 표시. 실행 중에는 알림 영역에 표시되며, 설정의 \"타이머 및 스톱워치\" 그룹에서 끌 수 있습니다",
         "하단 탐색 메뉴로 알람, 타이머, 스톱워치 세 화면을 전환합니다",
-        "AutoJs6 스크립트 모듈에 alarms.timers와 alarms.stopwatch 추가 (AutoJs6 {{ required_host_version_name }} 필요): 타이머의 시작, 조회, 일시 정지, 재개, 시간 추가와 줄이기, 초기화, 취소, 알람이 울리는 등의 이벤트가 일어날 때 시작할 스크립트를 타이머에 등록, 스톱워치 제어와 랩 기록 ([AutoJs6 문서](https://docs.autojs6.com/#/alarms) 참고)",
+        "AutoJs6 스크립트 모듈에 alarms.timers와 alarms.stopwatch 추가 (AutoJs6 {{ required_host_version_name }} 필요): 타이머의 시작, 조회, 일시 정지, 재개, 시간 추가와 줄이기, 초기화, 취소, 알람이 울리는 등의 이벤트가 일어날 때 시작할 스크립트를 타이머에 등록, 스톱워치 제어와 랩 기록 ([AutoJs6 문서](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms) 참고)",
         "플러그인 도구 timer_start, timer_list, timer_control 추가. MCP Server 플러그인이나 plugins.tools.call로 타이머를 시작, 조회, 일시 정지, 재개, 시간 추가, 초기화, 취소할 수 있습니다",
         "시스템 시계 연동에 타이머 요청 추가: 다른 앱이 플러그인에 타이머 시작, 타이머 화면 열기, 울리는 타이머 끄기를 요청할 수 있습니다"
       ]
@@ -93,7 +93,7 @@
         "플러그인 화면: 알람 목록, 편집 화면, 알람 화면, 권한 페이지, 설정. 언어, 야간 모드, 테마 색상은 기본적으로 AutoJs6를 따르며 런처 아이콘을 바꿀 수 있습니다",
         "설정: 벨소리, 진동, 다시 알림, 자동 정지의 기본값, 시간 형식, 업데이트 자동 확인, 선택 사항인 \"백그라운드에서 계속 실행\" (조용한 알림을 상주시켜 시스템에 의해 정리될 가능성을 줄임)",
         "권한 페이지에서 알림, 정확한 알람, 전체 화면 알림, 배터리 최적화, 백그라운드 제한, 제조사 자동 시작을 차례로 확인하며, ColorOS에서는 자동 시작 목록과 배너 알림 안내도 보여 줍니다",
-        "AutoJs6 스크립트 모듈 alarms / $alarms (AutoJs6 {{ required_host_version_name }} 필요, Rhino 전용): 알람의 추가, 조회, 변경, 삭제, 이벤트 수신, 이벤트가 일어날 때 AutoJs6가 시작할 스크립트 등록, 벨소리 목록 ([AutoJs6 문서](https://docs.autojs6.com/#/alarms) 참고)",
+        "AutoJs6 스크립트 모듈 alarms / $alarms (AutoJs6 {{ required_host_version_name }} 필요, Rhino 전용): 알람의 추가, 조회, 변경, 삭제, 이벤트 수신, 이벤트가 일어날 때 AutoJs6가 시작할 스크립트 등록, 벨소리 목록 ([AutoJs6 문서](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms) 참고)",
         "플러그인 도구 alarm_add, alarm_list, alarm_update, alarm_remove, alarm_set_enabled, alarm_skip_next, alarm_upcoming, alarm_dismiss, alarm_snooze. MCP Server 플러그인이나 plugins.tools.call로 호출할 수 있습니다",
         "시스템 시계 연동: 다른 앱이 보내는 알람 설정, 표시, 끄기, 다시 알림 요청을 처리합니다",
         "모든 기기에 쓰는 APK 하나만 제공되며 16 KB 메모리 페이지 기기도 지원합니다"

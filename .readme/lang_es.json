@@ -44,7 +44,7 @@
     "Para usar el módulo `alarms` en scripts o las herramientas del complemento, actualice AutoJs6 a {{ required_host_version_name }} (compilación interna {{ required_host_version_code }}) o posterior y active el complemento en el centro de complementos (categoría \"Herramientas\" del asistente de instalación)."
   ],
   "p_usage_note": "El complemento es compatible con dispositivos con Android {{ min_android_version }} (API {{ android_min_sdk }}) o posterior. Hay un único paquete para todos los dispositivos; su única biblioteca nativa procede del kit de interfaz Compose y está alineada a páginas de memoria de 16 KB, por lo que también funciona en dispositivos con páginas de 16 KB.",
-  "p_script_api_intro": "Los scripts usan estas funciones mediante el módulo global `alarms` (también `$alarms`, solo Rhino); la referencia completa está en la [documentación de AutoJs6](https://docs.autojs6.com/#/alarms)",
+  "p_script_api_intro": "Los scripts usan estas funciones mediante el módulo global `alarms` (también `$alarms`, solo Rhino); la referencia completa está en la [documentación de AutoJs6](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)",
   "api_points": [
     "`alarms.add(options)` crea una alarma y devuelve su instantánea; `alarms.list`, `get`, `update`, `remove`, `setEnabled`, `skipNext` y `cancelSkip` gestionan todas las alarmas del complemento, incluidas las creadas en sus pantallas.",
     "`repeat` acepta una cadena RRULE (por ejemplo `FREQ=MONTHLY;BYDAY=-1FR`), un arreglo de números de día o un objeto estructurado; `alarms.preview(options)` enumera las próximas horas de alarma para comprobar una regla.",
@@ -223,7 +223,7 @@
     "Las alarmas y los temporizadores creados por scripts también aparecen en la interfaz del complemento y se pueden modificar allí; los scripts también pueden leer y modificar las alarmas creadas en la interfaz.",
     "AutoJs6 inicia el script registrado con `bind` cuando ocurre el evento, sin que tenga que seguir en ejecución; un script en ejecución puede escuchar en tiempo real con `alarms.on('ring', ...)`.",
     "Los scripts de Node.js y Bun no tienen el módulo `alarms`; pueden usar `engines.execScript` para ejecutar un script Rhino que lo use.",
-    "El uso completo, incluidos los festivos, la decisión de un script antes de sonar y los desafíos para descartar, está en [Documentación de AutoJs6 > alarms](https://docs.autojs6.com/#/alarms)."
+    "El uso completo, incluidos los festivos, la decisión de un script antes de sonar y los desafíos para descartar, está en [Documentación de AutoJs6 > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)."
   ],
   "instruction_h3_requirements": "Requisitos",
   "instruction_requirements": [

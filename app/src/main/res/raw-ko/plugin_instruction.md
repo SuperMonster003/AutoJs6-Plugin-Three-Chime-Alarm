@@ -35,7 +35,7 @@ console.log(t.id, new Date(t.endsAt).toLocaleTimeString());
 - 스크립트로 만든 알람과 타이머도 플러그인 화면에 표시되며 화면에서 수정할 수 있습니다. 스크립트도 화면에서 만든 알람을 읽고 쓸 수 있습니다.
 - `bind`로 등록한 스크립트는 이벤트가 생기면 AutoJs6가 시작하므로 계속 실행해 둘 필요가 없습니다. 실행 중인 스크립트는 `alarms.on('ring', ...)`으로 실시간으로 수신할 수 있습니다.
 - Node.js와 Bun 스크립트에는 `alarms` 모듈이 없습니다. `engines.execScript`로 이 모듈을 사용하는 Rhino 스크립트를 실행할 수 있습니다.
-- 공휴일, 울리기 전 스크립트의 판단, 해제 챌린지 등 전체 사용법은 [AutoJs6 문서 > alarms](https://docs.autojs6.com/#/alarms)를 참고하세요.
+- 공휴일, 울리기 전 스크립트의 판단, 해제 챌린지 등 전체 사용법은 [AutoJs6 문서 > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms)를 참고하세요.
 
 ### 요구 사항
 

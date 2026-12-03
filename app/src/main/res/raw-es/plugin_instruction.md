@@ -35,7 +35,7 @@ console.log(t.id, new Date(t.endsAt).toLocaleTimeString());
 - Las alarmas y los temporizadores creados por scripts también aparecen en la interfaz del complemento y se pueden modificar allí; los scripts también pueden leer y modificar las alarmas creadas en la interfaz.
 - AutoJs6 inicia el script registrado con `bind` cuando ocurre el evento, sin que tenga que seguir en ejecución; un script en ejecución puede escuchar en tiempo real con `alarms.on('ring', ...)`.
 - Los scripts de Node.js y Bun no tienen el módulo `alarms`; pueden usar `engines.execScript` para ejecutar un script Rhino que lo use.
-- El uso completo, incluidos los festivos, la decisión de un script antes de sonar y los desafíos para descartar, está en [Documentación de AutoJs6 > alarms](https://docs.autojs6.com/#/alarms).
+- El uso completo, incluidos los festivos, la decisión de un script antes de sonar y los desafíos para descartar, está en [Documentación de AutoJs6 > alarms](https://supermonster003.github.io/AutoJs6-Documentation/#/alarms).
 
 ### Requisitos
 
